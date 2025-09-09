@@ -1,103 +1,135 @@
-import Image from "next/image";
+import { MessageCircle, Users, Shield, Zap } from 'lucide-react'
+import { Button } from '@/components/ui/button'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 
 export default function Home() {
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+    <div className="min-h-screen bg-gradient-to-br from-background to-muted">
+      <div className="container mx-auto px-4 py-16">
+        {/* Hero Section */}
+        <div className="text-center mb-16">
+          <div className="flex items-center justify-center mb-6">
+            <MessageCircle className="h-12 w-12 text-primary mr-3" />
+            <h1 className="text-4xl md:text-6xl font-bold">ChatUCenin</h1>
+          </div>
+          <p className="text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">
+            Connect with your UCN community through secure, real-time chat. 
+            Join academic discussions, make friends, or chat anonymously.
+          </p>
+          <div className="flex gap-4 justify-center">
+            <Button size="lg" className="text-lg px-8">
+              Get Started
+            </Button>
+            <Button variant="outline" size="lg" className="text-lg px-8">
+              Learn More
+            </Button>
+          </div>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+
+        {/* Features Section */}
+        <div className="grid md:grid-cols-3 gap-8 mb-16">
+          <Card>
+            <CardHeader>
+              <Shield className="h-8 w-8 text-primary mb-2" />
+              <CardTitle>University Verified</CardTitle>
+              <CardDescription>
+                Exclusive access for UCN students with @alumnos.ucn.cl email verification
+              </CardDescription>
+            </CardHeader>
+          </Card>
+
+          <Card>
+            <CardHeader>
+              <Users className="h-8 w-8 text-primary mb-2" />
+              <CardTitle>Anonymous & Public</CardTitle>
+              <CardDescription>
+                Choose between your real identity or anonymous mode for different conversations
+              </CardDescription>
+            </CardHeader>
+          </Card>
+
+          <Card>
+            <CardHeader>
+              <Zap className="h-8 w-8 text-primary mb-2" />
+              <CardTitle>Real-time Chat</CardTitle>
+              <CardDescription>
+                Instant messaging with real-time updates and typing indicators
+              </CardDescription>
+            </CardHeader>
+          </Card>
+        </div>
+
+        {/* Room Types Section */}
+        <div className="text-center mb-16">
+          <h2 className="text-3xl font-bold mb-8">Room Categories</h2>
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <Card className="border-blue-200 bg-blue-50/50 dark:border-blue-800 dark:bg-blue-950/50">
+              <CardHeader>
+                <CardTitle className="text-blue-600 dark:text-blue-400">Academic</CardTitle>
+                <CardDescription>
+                  Study groups, project discussions, and academic help
+                </CardDescription>
+              </CardHeader>
+            </Card>
+
+            <Card className="border-green-200 bg-green-50/50 dark:border-green-800 dark:bg-green-950/50">
+              <CardHeader>
+                <CardTitle className="text-green-600 dark:text-green-400">Social</CardTitle>
+                <CardDescription>
+                  General conversations, events, and community building
+                </CardDescription>
+              </CardHeader>
+            </Card>
+
+            <Card className="border-purple-200 bg-purple-50/50 dark:border-purple-800 dark:bg-purple-950/50">
+              <CardHeader>
+                <CardTitle className="text-purple-600 dark:text-purple-400">Anonymous</CardTitle>
+                <CardDescription>
+                  Private discussions with anonymous usernames
+                </CardDescription>
+              </CardHeader>
+            </Card>
+
+            <Card className="border-gray-200 bg-gray-50/50 dark:border-gray-800 dark:bg-gray-950/50">
+              <CardHeader>
+                <CardTitle className="text-gray-600 dark:text-gray-400">General</CardTitle>
+                <CardDescription>
+                  Open discussions and general university topics
+                </CardDescription>
+              </CardHeader>
+            </Card>
+          </div>
+        </div>
+
+        {/* Getting Started Section */}
+        <Card className="max-w-2xl mx-auto">
+          <CardHeader>
+            <CardTitle className="text-center text-2xl">Ready to Get Started?</CardTitle>
+            <CardDescription className="text-center">
+              Join the UCN community and start chatting with your fellow students
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="text-center">
+            <div className="space-y-4">
+              <div className="flex items-center justify-center gap-2 text-sm text-muted-foreground">
+                <span className="bg-primary text-primary-foreground w-6 h-6 rounded-full flex items-center justify-center font-semibold">1</span>
+                Sign up with your @alumnos.ucn.cl email
+              </div>
+              <div className="flex items-center justify-center gap-2 text-sm text-muted-foreground">
+                <span className="bg-primary text-primary-foreground w-6 h-6 rounded-full flex items-center justify-center font-semibold">2</span>
+                Choose your display name or go anonymous
+              </div>
+              <div className="flex items-center justify-center gap-2 text-sm text-muted-foreground">
+                <span className="bg-primary text-primary-foreground w-6 h-6 rounded-full flex items-center justify-center font-semibold">3</span>
+                Join rooms and start chatting
+              </div>
+            </div>
+            <Button size="lg" className="mt-6 text-lg px-8">
+              Sign Up Now
+            </Button>
+          </CardContent>
+        </Card>
+      </div>
     </div>
-  );
+  )
 }
